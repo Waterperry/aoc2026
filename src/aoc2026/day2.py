@@ -1,45 +1,11 @@
-def run_program(program: str) -> int:
-    waypoints: str = "roygbv"
-    num_waypoints: int = len(waypoints)
-
-    char_distance: dict[tuple[str, str], int] = {}
-    for i1, c1 in enumerate(waypoints):
-        for i2, c2 in enumerate(waypoints):
-            # distance from c1 -> c2
-            distance = (i2 - i1) % num_waypoints
-            char_distance[(c1, c2)] = distance if distance else num_waypoints
-
-    print(char_distance)
-
-    curr = waypoints[0]
-    travelled: int = 0
-    for c in program:
-        travelled += char_distance[(curr, c)]
-        curr = c
-
-    return travelled
-
-
 # 3485
 def part1() -> None:
-    with open("data/day2/input.txt") as f:
-        program = f.read().strip()
-    print(run_program(program))
+    print((lambda program:sum({('r','r'):6,('r','o'):1,('r','y'):2,('r','g'):3,('r','b'):4,('r','v'):5,('o','r'):5,('o','o'):6,('o','y'):1,('o','g'):2,('o','b'):3,('o','v'):4,('y','r'):4,('y','o'):5,('y','y'):6,('y','g'):1,('y','b'):2,('y','v'):3,('g','r'):3,('g','o'):4,('g','y'):5,('g','g'):6,('g','b'):1,('g','v'):2,('b','r'):2,('b','o'):3,('b','y'):4,('b','g'):5,('b','b'):6,('b','v'):1,('v','r'):1,('v','o'):2,('v','y'):3,('v','g'):4,('v','b'):5,('v','v'):6}[(c1,c2)]for c1,c2 in zip(("r"+program),("r"+program)[1:])))(open("data/day2/input.txt").read().strip()))
 
 
 # 6013
 def part2() -> None:
-    from collections import Counter
-    with open("data/day2/input.txt") as f:
-        program_moves = Counter(f.read().strip())
-
-    program = ""
-    preferred_order: str = "rvbgyo"
-    for move in preferred_order:
-        if move in program_moves:
-            program += (move * program_moves[move])
-
-    print(run_program(program))
+    print((lambda program:sum({('r','r'):6,('r','o'):1,('r','y'):2,('r','g'):3,('r','b'):4,('r','v'):5,('o','r'):5,('o','o'):6,('o','y'):1,('o','g'):2,('o','b'):3,('o','v'):4,('y','r'):4,('y','o'):5,('y','y'):6,('y','g'):1,('y','b'):2,('y','v'):3,('g','r'):3,('g','o'):4,('g','y'):5,('g','g'):6,('g','b'):1,('g','v'):2,('b','r'):2,('b','o'):3,('b','y'):4,('b','g'):5,('b','b'):6,('b','v'):1,('v','r'):1,('v','o'):2,('v','y'):3,('v','g'):4,('v','b'):5,('v','v'):6}[(c1,c2)]for c1,c2 in zip(("r"+program),("r"+program)[1:])))("".join(move*open("data/day2/input.txt").read().strip().count(move)for move in "rvbgyo")))
 
 
 if __name__ == "__main__":
