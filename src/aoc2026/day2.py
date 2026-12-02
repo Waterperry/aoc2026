@@ -9,6 +9,8 @@ def run_program(program: str) -> int:
             distance = (i2 - i1) % num_waypoints
             char_distance[(c1, c2)] = distance if distance else num_waypoints
 
+    print(char_distance)
+
     curr = waypoints[0]
     travelled: int = 0
     for c in program:
