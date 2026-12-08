@@ -57,18 +57,15 @@ def part2() -> None:
 
     reached: set[int] = {0}
 
-    found_new = True
+    found_new: bool = True
     while found_new:
         found_new = False
-        for cmd in commands:
-            for num in reached.copy():
-                maybe_new = cmd(num)
-                if maybe_new < 10_000 and maybe_new not in reached:
-                    reached.add(maybe_new)
-                    found_new = True
+        for cmd, num in product(commands, reached.copy()):
+            maybe_new = cmd(num)
+            if maybe_new < 10_000 and maybe_new not in reached:
+                reached.add(maybe_new)
+                found_new = True
 
-    print(reached)
-    print(len(reached))
     print(sum(reached))
 
 if __name__ == "__main__":
